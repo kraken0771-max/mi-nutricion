@@ -2,8 +2,20 @@
   "name": "Mi Nutrición",
   "short_name": "Nutrición",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f3ed",
-  "theme_color": "#e9eee5",
-  "icons": []
+  "background_color": "#07110d",
+  "theme_color": "#07110d",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

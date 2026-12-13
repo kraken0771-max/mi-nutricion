@@ -1,56 +1,118 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e9eee5"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
-<title>Mi Nutrición</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07110d">
+  <meta name="description" content="Tu diario personal de nutrición y progreso.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="favicon-64.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Mi Nutrición</title>
 </head>
 <body>
-<header class="top"><div><span class="eyebrow">TU ESPACIO DE BIENESTAR</span><h1>Mi Nutrición<span>✳</span></h1></div><button class="avatar" id="openSettings" aria-label="Ajustes">☼</button></header>
-<main>
-<section id="home" class="page active">
-  <div class="date-line" id="todayLabel"></div>
-  <div class="hero card"><div class="hero-head"><div><span class="eyebrow">TU RESUMEN DE HOY</span><h2>Un día a la vez.</h2></div><span class="leaf">✳</span></div>
-    <div class="calories"><div><strong id="kcalTotal">0</strong><small>kcal consumidas</small></div><div class="goal"><span>Objetivo</span><b id="kcalGoal">2.000</b><small>kcal</small></div></div>
-    <div class="bar"><i id="kcalBar"></i></div><div class="macro-grid" id="macroGrid"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon-180.png" alt="" class="brand-icon">
+        <div><div class="brand-name">MI NUTRICIÓN</div><div class="brand-sub">Tu progreso, a tu ritmo</div></div>
+      </div>
+      <button class="date-chip" id="todayLabel" type="button" aria-label="Fecha de hoy"></button>
+    </header>
+
+    <main id="mainContent">
+      <section class="page active" id="page-hoy">
+        <div class="welcome-row">
+          <div><p class="eyebrow" id="greeting">TU RESUMEN</p><h1>Hoy cuenta. <span>Vamos a por ello.</span></h1></div>
+          <div class="streak">💚</div>
+        </div>
+        <div class="panel hero-panel">
+          <div class="panel-head"><div><p class="eyebrow">OBJETIVO DIARIO</p><h2 id="goalTitle">Mantener y sentirme mejor</h2></div><button class="text-btn" data-go="ajustes">Editar</button></div>
+          <div class="calorie-row"><div><strong id="caloriesNow">0</strong><span> kcal consumidas</span></div><div class="remaining"><strong id="caloriesLeft">—</strong><span> kcal restantes</span></div></div>
+          <div class="progress-track"><div id="calorieBar" class="progress-fill"></div></div>
+          <div class="macro-grid">
+            <div class="macro"><div class="macro-top"><span>Proteína</span><b id="proteinNow">—</b></div><div class="mini-track"><i id="proteinBar"></i></div></div>
+            <div class="macro"><div class="macro-top"><span>Carbohidratos</span><b id="carbsNow">—</b></div><div class="mini-track"><i id="carbsBar"></i></div></div>
+            <div class="macro"><div class="macro-top"><span>Grasas</span><b id="fatNow">—</b></div><div class="mini-track"><i id="fatBar"></i></div></div>
+            <div class="macro"><div class="macro-top"><span>Fibra</span><b id="fiberNow">—</b></div><div class="mini-track"><i id="fiberBar"></i></div></div>
+          </div>
+          <p class="hint">Los macros solo se suman cuando hay datos fiables para ese alimento.</p>
+        </div>
+        <div class="section-head"><div><p class="eyebrow">TU DÍA</p><h2>Registro de comidas</h2></div><button class="primary small" data-go="anadir">+ Añadir</button></div>
+        <div id="diaryList" class="stack"></div>
+        <div class="panel weight-card"><div><p class="eyebrow">ÚLTIMO PESO</p><strong id="lastWeight">—</strong><span id="weightDate">Registra tu peso para empezar</span></div><button class="secondary" data-go="progreso">Ver progreso</button></div>
+      </section>
+
+      <section class="page" id="page-anadir">
+        <div class="page-intro"><p class="eyebrow">ALIMENTOS</p><h1>Añadir a tu día</h1><p>Busca un producto o elige uno de tu biblioteca.</p></div>
+        <div class="segmented" role="tablist"><button class="seg active" data-addtab="buscar">Buscar</button><button class="seg" data-addtab="biblioteca">Mi biblioteca</button><button class="seg" data-addtab="manual">Manual</button></div>
+        <div id="add-search" class="add-pane active">
+          <div class="search-wrap"><span>⌕</span><input id="foodSearch" type="search" placeholder="Ej. yogur, manzana, pan..." autocomplete="off"><button id="clearSearch" aria-label="Borrar búsqueda">×</button></div>
+          <p class="hint">Busca en tu biblioteca y en la base de datos de productos. Necesitas conexión para la búsqueda externa.</p>
+          <div id="searchResults" class="stack"></div>
+          <div class="center"><button id="moreResults" class="secondary hidden">Ver más resultados</button></div>
+        </div>
+        <div id="add-biblioteca" class="add-pane"><div class="search-wrap"><span>⌕</span><input id="librarySearch" type="search" placeholder="Filtrar mi biblioteca..."></div><div id="libraryList" class="stack"></div></div>
+        <div id="add-manual" class="add-pane">
+          <form id="manualForm" class="panel form-panel">
+            <label>Nombre del alimento<input id="manualName" required placeholder="Ej. Tortilla francesa"></label>
+            <div class="two-col"><label>Cantidad / ración<input id="manualServing" placeholder="1 ración"></label><label>Calorías (kcal)<input id="manualKcal" type="number" min="0" step="1" required placeholder="0"></label></div>
+            <div class="two-col"><label>Proteína (g)<input id="manualProtein" type="number" min="0" step="0.1" placeholder="Opcional"></label><label>Hidratos (g)<input id="manualCarbs" type="number" min="0" step="0.1" placeholder="Opcional"></label></div>
+            <div class="two-col"><label>Grasas (g)<input id="manualFat" type="number" min="0" step="0.1" placeholder="Opcional"></label><label>Fibra (g)<input id="manualFiber" type="number" min="0" step="0.1" placeholder="Opcional"></label></div>
+            <label class="checkline"><input id="manualSaveLibrary" type="checkbox" checked> Guardar también en mi biblioteca</label>
+            <button class="primary full" type="submit">Guardar y añadir al diario</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="page" id="page-progreso">
+        <div class="page-intro"><p class="eyebrow">EVOLUCIÓN</p><h1>Tu progreso</h1><p>Pequeños pasos, grandes cambios.</p></div>
+        <div class="panel form-panel">
+          <h2>Registrar peso</h2>
+          <form id="weightForm" class="weight-form"><label>Peso de hoy (kg)<input id="weightInput" type="number" min="20" max="400" step="0.1" placeholder="Ej. 72,5" required></label><button class="primary" type="submit">Guardar peso</button></form>
+        </div>
+        <div class="panel"><div class="panel-head"><h2>Historial de peso</h2><span class="pill" id="weightCount">0 registros</span></div><div id="weightChart" class="weight-chart"></div><div id="weightHistory" class="stack compact"></div></div>
+        <div class="panel"><p class="eyebrow">OBJETIVO ACTUAL</p><h2 id="progressGoal">Aún sin configurar</h2><p class="hint">Puedes cambiar tu objetivo y tus datos en Ajustes.</p><button class="secondary" data-go="ajustes">Configurar objetivo</button></div>
+      </section>
+
+      <section class="page" id="page-ajustes">
+        <div class="page-intro"><p class="eyebrow">PERSONALIZACIÓN</p><h1>Ajustes</h1><p>Tu perfil y tus objetivos.</p></div>
+        <form id="profileForm" class="panel form-panel">
+          <h2>Mi perfil</h2>
+          <label>Nombre<input id="profileName" placeholder="Cómo te llamamos"></label>
+          <div class="two-col"><label>Edad<input id="profileAge" type="number" min="14" max="110" placeholder="Años"></label><label>Sexo para el cálculo<select id="profileSex"><option value="">Prefiero no indicarlo</option><option value="female">Mujer</option><option value="male">Hombre</option></select></label></div>
+          <div class="two-col"><label>Altura (cm)<input id="profileHeight" type="number" min="100" max="230" placeholder="cm"></label><label>Peso actual (kg)<input id="profileWeight" type="number" min="30" max="300" step="0.1" placeholder="kg"></label></div>
+          <label>Actividad diaria<select id="profileActivity"><option value="1.2">Sedentaria</option><option value="1.375">Ligera</option><option value="1.55">Moderada</option><option value="1.725">Alta</option><option value="1.9">Muy alta</option></select></label>
+          <label>Ejercicio habitual<select id="profileExercise"><option value="0">No hago ejercicio habitualmente</option><option value="1">1–2 días por semana</option><option value="2">3–4 días por semana</option><option value="3">5 o más días por semana</option></select></label>
+          <h2 class="spaced">Mi objetivo</h2>
+          <div class="goal-options">
+            <label class="goal-option"><input type="radio" name="goal" value="lose"><span><b>Perder grasa</b><small>Déficit moderado y sostenible</small></span></label>
+            <label class="goal-option"><input type="radio" name="goal" value="gain"><span><b>Ganar músculo</b><small>Priorizar fuerza y recuperación</small></span></label>
+            <label class="goal-option"><input type="radio" name="goal" value="maintain"><span><b>Recomposición / mantener</b><small>Mantener y mejorar hábitos</small></span></label>
+            <label class="goal-option"><input type="radio" name="goal" value="wellbeing"><span><b>Sentirme mejor</b><small>Hábitos equilibrados sin presión</small></span></label>
+          </div>
+          <label>Objetivo diario de calorías (kcal)<input id="profileCalories" type="number" min="800" max="6000" placeholder="Puedes dejarlo vacío"></label>
+          <p class="hint">Si dejas las calorías vacías, la app hará una estimación cuando haya datos suficientes. Es una orientación, no una indicación médica.</p>
+          <button class="primary full" type="submit">Guardar mi perfil</button>
+        </form>
+        <div class="panel form-panel">
+          <h2>Copias de seguridad</h2><p class="hint">Exporta una copia de tu diario, biblioteca, perfil y pesos. Guárdala en Archivos. La restauración sustituye los datos actuales.</p>
+          <div class="two-col"><button id="exportBackup" class="secondary">Exportar copia</button><label class="file-button secondary">Restaurar copia<input id="importBackup" type="file" accept="application/json"></label></div>
+          <p class="hint">Consejo: exporta una copia antes de actualizar la app o cambiar de dispositivo.</p>
+        </div>
+        <div class="panel form-panel"><h2>Privacidad y funcionamiento</h2><p class="hint">Tu diario, perfil, peso y biblioteca se guardan en el almacenamiento local de este navegador. La búsqueda externa consulta Open Food Facts cuando hay conexión. No hay cuenta ni sincronización en la nube.</p><p class="hint">En iPhone, las PWA no pueden garantizar avisos a una hora exacta ni copias automáticas cuando están cerradas. Para no perder datos, usa Exportar copia periódicamente.</p><p class="hint">Versión personal. No borres los datos del sitio en Safari si quieres conservar tu diario.</p></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-item active" data-page="hoy"><span>⌂</span><small>Hoy</small></button>
+      <button class="nav-item" data-page="anadir"><span>＋</span><small>Añadir</small></button>
+      <button class="nav-item" data-page="progreso"><span>↗</span><small>Progreso</small></button>
+      <button class="nav-item" data-page="ajustes"><span>⚙</span><small>Ajustes</small></button>
+    </nav>
   </div>
-  <div class="section-title"><h3>Tu día</h3><button class="text-btn" data-page="add">+ Añadir</button></div>
-  <div id="mealList" class="meal-list"></div>
-  <div class="weight-card card"><div><span class="eyebrow">SEGUIMIENTO</span><h3>¿Te has pesado hoy?</h3><p>Un dato más para conocer tu evolución.</p></div><button class="pill-btn" id="weightPrompt">Registrar peso</button></div>
-</section>
-<section id="add" class="page">
-  <div class="page-heading"><span class="eyebrow">ALIMENTACIÓN</span><h2>Añadir alimento</h2><p>Busca un producto o registra tu comida.</p></div>
-  <div class="tabs"><button class="tab selected" data-tab="search">Buscar</button><button class="tab" data-tab="manual">Manual</button><button class="tab" data-tab="photo">Foto</button><button class="tab" data-tab="barcode">Código</button></div>
-  <div id="searchPanel" class="panel"><div class="search-row"><input id="foodSearch" placeholder="Ej. yogur natural, avena..." /><button id="searchBtn">Buscar</button></div><p class="hint">La búsqueda consulta Open Food Facts. Puedes revisar los datos antes de guardarlos.</p><div id="searchResults"></div></div>
-  <div id="manualPanel" class="panel hidden"><form id="foodForm" class="form"><label>Nombre del alimento<input required id="foodName" placeholder="Ej. Tostada con tomate"></label><div class="two"><label>Calorías (kcal)<input type="number" min="0" id="foodKcal" required></label><label>Proteína (g)<input type="number" min="0" step=".1" id="foodProtein"></label></div><div class="two"><label>Carbohidratos (g)<input type="number" min="0" step=".1" id="foodCarbs"></label><label>Grasas (g)<input type="number" min="0" step=".1" id="foodFat"></label></div><label>Fibra (g)<input type="number" min="0" step=".1" id="foodFiber"></label><label>Comida<select id="mealType"><option>Desayuno</option><option>Comida</option><option>Merienda</option><option>Cena</option><option>Otros</option></select></label><button class="primary">Guardar alimento</button></form></div>
-  <div id="photoPanel" class="panel hidden"><div class="upload"><span class="big-icon">▧</span><h3>Foto de tu comida</h3><p>Adjunta una imagen como referencia para tu registro. En esta versión no se calculan nutrientes automáticamente.</p><input type="file" id="mealPhoto" accept="image/*" capture="environment"></div></div>
-  <div id="barcodePanel" class="panel hidden"><h3>Buscar por código de barras</h3><input id="barcodeInput" inputmode="numeric" placeholder="Introduce el código EAN"><button id="barcodeBtn" class="primary">Consultar producto</button><p class="hint">La lectura con cámara depende del navegador. La introducción manual siempre está disponible.</p></div>
-</section>
-<section id="progress" class="page">
- <div class="page-heading"><span class="eyebrow">CONSTANCIA, NO PERFECCIÓN</span><h2>Tu progreso</h2><p>Pequeños pasos también cuentan.</p></div>
- <div class="card stat"><span class="eyebrow">ÚLTIMO PESO REGISTRADO</span><strong id="latestWeight">—</strong><small id="weightChange">Registra tu primer peso</small></div>
- <div class="card"><h3>Evolución del peso</h3><div id="weightChart" class="chart-empty">Tus registros aparecerán aquí.</div><div id="weightHistory"></div></div>
- <div class="card"><h3>Resumen de hoy</h3><div id="progressMacros"></div></div>
-</section>
-<section id="settings" class="page">
- <div class="page-heading"><span class="eyebrow">PERSONALIZA TU EXPERIENCIA</span><h2>Ajustes</h2><p>Tus datos se guardan en este navegador.</p></div>
- <div class="card form">
-  <h3>Tu perfil</h3><label>Nombre<input id="profileName" placeholder="Cómo te llamamos"></label>
-  <div class="two"><label>Edad<input type="number" id="age" min="14" max="110"></label><label>Sexo para el cálculo<select id="sex"><option value="female">Mujer</option><option value="male">Hombre</option><option value="other">Prefiero no indicarlo</option></select></label></div>
-  <div class="two"><label>Altura (cm)<input type="number" id="height"></label><label>Peso actual (kg)<input type="number" id="profileWeight" step=".1"></label></div>
-  <label>Actividad diaria<select id="activity"><option value="1.2">Sedentaria</option><option value="1.375">Ligera</option><option value="1.55">Moderada</option><option value="1.725">Alta</option><option value="1.9">Muy alta</option></select></label>
-  <label>Objetivo<select id="goal"><option value="lose">Perder grasa</option><option value="maintain">Mantener / recomposición</option><option value="gain">Ganar músculo</option><option value="feel">Sentirme mejor</option></select></label>
-  <button id="saveProfile" class="primary">Guardar perfil y calcular objetivos</button><div id="goalResult" class="hint"></div>
- </div>
- <div class="card form"><h3>Privacidad y copias</h3><p class="hint">El diario se guarda localmente en este navegador. No se crea una cuenta ni se sube tu diario a un servidor.</p><button id="exportBtn" class="secondary">Exportar copia de seguridad</button><label class="file-label">Restaurar una copia<input id="importFile" type="file" accept="application/json"></label><p class="hint">Puedes guardar el archivo exportado en Archivos y elegir la carpeta. La copia automática en segundo plano a medianoche no está garantizada en una PWA.</p></div>
- <div class="card form"><h3>Recordatorio de peso</h3><p class="hint">L–V a las 7:00; sábados, domingos y festivos configurados a las 9:00. En esta versión se comprueba al abrir la app; no garantiza avisos con la app cerrada.</p><label>Permitir notificaciones<input type="checkbox" id="notifyToggle"></label><button id="notifyBtn" class="secondary">Activar permiso de notificaciones</button></div>
- <div class="card"><button id="clearData" class="danger">Borrar todos mis datos</button></div>
-</section>
-</main>
-<nav class="nav"><button class="navitem active" data-page="home"><span>⌂</span>Hoy</button><button class="navitem" data-page="add"><span>＋</span>Añadir</button><button class="navitem" data-page="progress"><span>⌁</span>Progreso</button><button class="navitem" data-page="settings"><span>⚙</span>Ajustes</button></nav>
-<div id="toast" class="toast"></div>
-<dialog id="weightDialog"><form method="dialog" class="dialog-form"><button class="close" value="cancel">×</button><span class="eyebrow">TU REGISTRO DE HOY</span><h2>¿Cuál es tu peso?</h2><label>Peso (kg)<input id="weightInput" type="number" min="20" max="350" step=".1" placeholder="Ej. 72,4" required></label><button id="saveWeight" class="primary" value="default">Guardar peso</button></form></dialog>
-<script src="app.js"></script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="portionDialog" class="portion-dialog"><form method="dialog" id="portionForm" class="panel form-panel"><div class="panel-head"><div><p class="eyebrow">AÑADIR AL DIARIO</p><h2 id="portionTitle">Alimento</h2></div><button class="icon-btn" value="cancel" aria-label="Cerrar">×</button></div><label>Cantidad / ración<input id="portionServing" placeholder="100 g"></label><label>Calorías de esta cantidad<input id="portionKcal" type="number" min="0" step="1" required></label><div class="two-col"><label>Proteína (g)<input id="portionProtein" type="number" min="0" step="0.1"></label><label>Hidratos (g)<input id="portionCarbs" type="number" min="0" step="0.1"></label></div><div class="two-col"><label>Grasas (g)<input id="portionFat" type="number" min="0" step="0.1"></label><label>Fibra (g)<input id="portionFiber" type="number" min="0" step="0.1"></label></div><button id="confirmPortion" class="primary full" value="default">Añadir al diario</button></form></dialog>
+  <script src="foods.js"></script><script src="app.js"></script>
 </body></html>
