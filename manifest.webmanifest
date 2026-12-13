@@ -1,0 +1,9 @@
+{
+  "name": "Mi Nutrición",
+  "short_name": "Nutrición",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f3ed",
+  "theme_color": "#e9eee5",
+  "icons": []
+}

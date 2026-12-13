@@ -1,0 +1,16 @@
+MI NUTRICIÓN — paquete PWA inicial
+
+IMPORTANTE
+- Es un prototipo funcional, no una app nativa.
+- Para instalar como PWA en iPhone debe publicarse en un alojamiento HTTPS y abrirse desde Safari; después: Compartir > Añadir a pantalla de inicio.
+- No se puede instalar una PWA directamente desde un ZIP local.
+- El diario se guarda en localStorage del navegador. No hay sincronización ni copia automática en segundo plano.
+- La exportación genera un JSON que puedes guardar manualmente en Archivos y elegir su carpeta.
+- Las notificaciones web no están programadas para una hora fija. La comprobación de recordatorio se hace al abrir la app; el navegador puede no ejecutar código si está cerrada.
+- La lista de festivos incluida es orientativa para 2026 y NO incluye festivos locales de Cornellà. Debe actualizarse cada año y comprobarse con el calendario oficial.
+- La interfaz usa fuentes del sistema; no carga Google Fonts ni servicios de analítica.
+- La consulta de alimentos usa Open Food Facts. Los datos se muestran por 100 g y este prototipo registra 100 g por defecto; comprueba y ajusta las cantidades.
+- La foto no estima nutrientes automáticamente. La cámara/escáner no está implementado en esta versión.
+- El cálculo energético es orientativo y no es consejo médico.
+
+Para probar localmente en ordenador: servir esta carpeta desde un servidor HTTPS o localhost.
