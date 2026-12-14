@@ -51,3 +51,13 @@ NOVEDADES v5.2
 
 NOTA SOBRE AVISOS
 - La PWA muestra el registro de peso al abrirse por la mañana. No puede garantizar por sí sola una notificación en segundo plano a una hora exacta en iPhone si iOS la mantiene suspendida.
+
+
+VERSIÓN 5.3 PREMIUM
+- Apariencia renovada en negro y verde lima, manteniendo las pantallas, ajustes y funciones de 5.2.
+- Nuevo icono aprobado (N, manzana y brócoli).
+- Escáner de códigos de barras mediante cámara con lector ZXing y consulta a Open Food Facts. Requiere HTTPS, conexión a Internet y permiso de cámara. Si el lector externo no carga o el navegador no ofrece cámara, permite escribir el código manualmente.
+- Los datos siguen guardándose localmente en el dispositivo usando la misma clave de almacenamiento de 5.2.
+
+PUBLICACIÓN EN GITHUB PAGES
+Para actualizar tu web, sustituye en la carpeta raíz del repositorio los archivos de esta versión por los de esta carpeta y conserva la configuración Pages (main / root). No borres el repositorio. La app conserva la misma clave localStorage de v5.2 para mantener los datos guardados en el mismo navegador y dispositivo.
