@@ -1,15 +1,21 @@
-MI NUTRICIÓN – versión actualizada
+MI NUTRICIÓN – versión reorganizada
 
-Cambios incluidos:
-- Panel diario limitado a objetivos de calorías y proteínas.
-- Buscador Open Food Facts con cantidad en gramos, cálculo de kcal y botón Añadir corregido.
-- Los alimentos buscados se guardan en la biblioteca al añadirlos al diario.
-- Biblioteca reiniciada y vacía al instalar esta versión por primera vez.
-- Perfil con selección de días de ejercicio de lunes a domingo.
-- Registro del ejercicio diario: correr/andar por kilómetros; spinning, CrossFit, natación, ciclismo y otros por minutos.
-- Estimación orientativa de calorías del ejercicio y ajuste de objetivos según peso, altura, edad, sexo y objetivo.
-- Proteína diaria estimada según peso y objetivo.
-- Interfaz oscura, icono anterior conservado, sin zoom y sin desplazamiento horizontal.
+CAMBIOS
+- Pantalla principal simplificada: dos gráficos circulares, uno de calorías y otro de proteínas, con consumido, objetivo y cantidad restante.
+- El diario de comidas queda en su pestaña y no ocupa la pantalla principal.
+- Buscador: permite indicar gramos, calcula kcal y añade el alimento al diario y a la biblioteca. Los resultados se ordenan para priorizar alimentos naturales frente a zumos y bebidas. Para naranja se muestra primero una referencia de naranja fresca.
+- Perfil: datos personales, objetivo y actividad general.
+- Plan semanal: cada día de lunes a domingo permite elegir descanso, correr, andar, CrossFit, spinning, natación, ciclismo u otro ejercicio y guardar kilómetros/minutos.
+- Los objetivos diarios de kcal y proteína se estiman con peso, altura, edad, sexo, objetivo y ejercicio programado para ese día.
+- Calorías: amarillo por debajo del 50%, verde del 50% al 100%, rojo al superar el 100%.
+- Proteínas: amarillo por debajo del 100%, verde al llegar o superar el 100%.
+- Biblioteca vacía de inicio; los alimentos buscados/introducidos se pueden guardar.
+- Diseño móvil sin desplazamiento horizontal y con zoom bloqueado. Se conserva desplazamiento vertical para navegar por las secciones.
 
-Importante: para navegar por las distintas secciones se mantiene el desplazamiento vertical. Se bloquean el zoom y el movimiento lateral.
-Los cálculos son orientativos. La búsqueda necesita Internet. Los datos se guardan en el almacenamiento local del navegador.
+IMPORTANTE
+- Los objetivos son estimaciones orientativas y requieren completar correctamente el perfil.
+- El ejercicio usa estimaciones aproximadas según peso, distancia o duración.
+- El buscador consulta Open Food Facts y requiere conexión a Internet. Los resultados pueden incluir datos incompletos; revisa el alimento y su cantidad.
+- El diario y la biblioteca se guardan en el almacenamiento local del navegador.
+- La app no garantiza notificaciones exactas ni copias automáticas en segundo plano en iOS.
+- Antes de reemplazar archivos, recuerda que el almacenamiento local de la app anterior puede no ser compatible si se cambia la clave de datos. No borres datos de Safari.
