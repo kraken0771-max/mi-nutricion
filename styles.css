@@ -30,3 +30,11 @@ input,select{width:100%;min-width:0;background:#09140e;border:1px solid #2b4033;
 @media(max-width:360px){.ring{width:88px;height:88px;flex-basis:88px}.chartline{gap:10px}.ring-center strong{font-size:16px}.chart-values strong{font-size:13px}.week-row{grid-template-columns:58px minmax(0,1fr) 76px}}
 /* Bloqueo de zoom y movimiento lateral; se conserva el desplazamiento vertical para navegar por las pantallas. */
 button{touch-action:manipulation}body,main,.top{overscroll-behavior-x:none}
+/* Ajustes como pantalla independiente: oculta el resumen y la navegación principal. */
+body.settings-open .hero,body.settings-open .dashboard,body.settings-open .today-exercise,body.settings-open .tabs,body.settings-open footer{display:none!important}
+body.settings-open main{padding-top:8px}
+body.settings-open #profile{display:block!important;max-width:760px;margin:0 auto}
+.settings-head{align-items:center}
+#settingsBack{white-space:nowrap}
+
+.weight-chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 8px;font-size:13px}.weight-chart-head select{width:auto;max-width:155px;padding:8px;font-size:12px}.weight-chart{width:100%;min-height:145px;border:1px solid var(--line);border-radius:12px;background:#0b1710;padding:8px;overflow:hidden}.weight-chart svg{display:block;width:100%;height:auto}.weight-chart .chart-label{fill:#9aab9e;font-size:9px}.weight-chart .chart-value{fill:#b8f34a;font-size:10px;font-weight:700}.modal-backdrop{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:20px;backdrop-filter:blur(7px)}.modal-backdrop[hidden]{display:none}.weight-modal{width:min(100%,420px);background:#122219;border:1px solid #45613b;border-radius:22px;padding:24px;box-shadow:0 20px 70px #0009}.weight-modal h2{font-size:23px;margin:10px 0}.weight-modal .searchline{margin:18px 0 8px}.weight-modal input{min-width:0}.text-button{display:block;margin:10px auto 0;background:transparent;border:0;color:var(--muted);padding:10px;font-size:13px}.holiday-chip{display:inline-flex;gap:7px;align-items:center;background:#203329;border:1px solid var(--line);border-radius:20px;padding:6px 9px;margin:4px;font-size:11px}.holiday-chip button{border:0;background:transparent;color:#ff8b8b;font-size:15px}
