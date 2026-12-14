@@ -1,26 +1,26 @@
-MI NUTRICIÓN PREMIUM – BASADA EN TU VERSIÓN 5.2
+MI NUTRICIÓN PREMIUM 5.4 — ACTUALIZACIÓN CSV
 
-Esta versión conserva la lógica y los datos locales de la 5.2 y actualiza la presentación:
-- Inicio Premium negro y verde.
-- Barra inferior fija: Inicio, Biblioteca, Evolución y Ajustes.
-- Ajustes accesibles siempre desde la barra inferior (también desde el botón superior).
-- Perfil y objetivos semanales conservados.
-- Registro de peso y gráficos en Evolución.
-- Búsqueda de alimentos y escáner de códigos de barras desde Buscar.
+Esta versión parte de Mi Nutrición 5.2 / Premium 5.4 y mantiene la clave de almacenamiento local miNutricionDataV3 para conservar el diario, el perfil, los pesos y los objetivos que ya existan en el dispositivo.
 
-INSTALACIÓN EN GITHUB PAGES
-1. Haz primero una copia de seguridad desde Ajustes > Datos y copias de seguridad > Exportar copia.
-2. Descomprime este ZIP en el ordenador.
-3. Sube los archivos de esta carpeta a la raíz del repositorio GitHub, sustituyendo los anteriores.
-4. Mantén activado GitHub Pages en la rama main y carpeta /(root).
-5. Abre la web en el iPhone y recarga. Si ves la versión antigua, cierra la PWA y vuelve a abrirla.
+DATOS DE ALIMENTOS
+- Biblioteca personal importada del CSV Sheet_14122026.csv: 46 alimentos.
+- Cada alimento incluye nombre, ración/cantidad, kcal y proteínas según el CSV. La cifra «1.100» de Pizza Tagliatella se conserva como 1100 kcal (separador de miles español).
+- Los alimentos coincidentes se actualizan con los nuevos valores; se conservan otros alimentos personales.
+- No se modifican las entradas del diario, el perfil, los objetivos ni el historial de peso.
+
+AÑADIR ALIMENTOS MANUALMENTE
+- Introduce nombre, gramos consumidos, kcal de esos gramos y proteínas de esos gramos.
+- Se añade al diario de hoy y se guarda en la biblioteca.
+- Al reutilizarlo, los nutrientes se escalan según los gramos consumidos.
+
+COPIAS DE SEGURIDAD
+- En navegadores compatibles se abre el selector para elegir dónde guardar el JSON.
+- En iPhone se abre la hoja Compartir de iOS; selecciona “Guardar en Archivos” y después la carpeta que quieras. La PWA no puede conservar una carpeta elegida permanentemente: se selecciona en cada copia.
+- La restauración importa un JSON y sustituye los datos locales después de pedir confirmación.
 
 ESCÁNER
-- El escáner solicita permiso de cámara y necesita abrir la app mediante HTTPS.
-- Usa BarcodeDetector cuando el navegador lo admite; si no, intenta cargar ZXing desde Internet.
-- Si la cámara no funciona, puedes introducir manualmente el código de barras.
-- La búsqueda consulta Open Food Facts. Si el producto no existe o no tiene valores nutricionales, no se inventan datos.
-- La lectura de códigos requiere probarse en el iPhone real; el navegador puede variar en compatibilidad.
+- El escáner requiere HTTPS, permiso de cámara e Internet. Usa BarcodeDetector si está disponible y ZXing como alternativa; los datos del producto se consultan en Open Food Facts. Si el producto no existe o no tiene kcal, se puede introducir manualmente.
 
-DATOS
-Los datos de perfil, diario, biblioteca y peso se guardan en el almacenamiento local del navegador del dispositivo. No borres los datos del sitio ni reinstales la app sin exportar antes una copia JSON.
+IMPORTANTE
+- El ZIP no está desplegado en GitHub Pages. Para actualizar la web, sustituye los archivos del repositorio por los de este ZIP. No cambies la dirección de la web ni borres los datos del navegador.
+- Las copias de seguridad son necesarias para recuperar los datos si se borra el almacenamiento del navegador o se cambia de dispositivo.
