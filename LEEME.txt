@@ -1,4 +1,4 @@
-MI NUTRICIÓN – versión 5.0
+MI NUTRICIÓN – versión 5.1
 
 BASE
 - Continuación de la v4. Se conserva la clave de almacenamiento local miNutricionDataV3 para mantener los datos existentes en el dispositivo.
@@ -31,3 +31,12 @@ INSTALACIÓN
 2. Sube el contenido de la carpeta a la raíz del repositorio de GitHub Pages, sustituyendo los archivos de la versión anterior.
 3. Espera a que termine el despliegue.
 4. En el iPhone, cierra la PWA completamente y vuelve a abrirla. Si no carga la versión nueva, recarga la página de GitHub Pages en Safari y vuelve a abrirla desde la pantalla de inicio.
+
+
+NOVEDADES v5.1
+- Objetivo manual de calorías independiente para cada día de la semana (lunes a domingo).
+- Los objetivos diarios se guardan por separado y se mantienen al cambiar de día o cerrar la app.
+- Si un día queda sin objetivo manual, la app calcula una estimación con el perfil y el ejercicio programado.
+- Un único objetivo manual general de proteínas, compartido por todos los días.
+- Se mantiene la misma clave de almacenamiento local para conservar el diario, pesos, perfil y biblioteca del dispositivo.
+- Se actualiza la caché de la PWA para que el iPhone descargue los archivos de la v5.1.
