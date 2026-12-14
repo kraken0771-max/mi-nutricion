@@ -87,26 +87,27 @@ function showWeightPromptIfNeeded(){const now=new Date();const isMorning=now.get
 function renderWeightChart(){let host=$("weightChart");if(!host)return;let range=$("weightRange")?.value||"week",days=range==="month"?30:7,now=new Date();let from=new Date(now);from.setDate(now.getDate()-days+1);let data=db.weights.filter(w=>{let d=new Date(w.date+"T12:00:00");return d>=from&&d<=now;}).sort((a,b)=>a.date.localeCompare(b.date));if(!data.length){host.innerHTML='<p class="hint">Registra tu primer peso para ver la evolución.</p>';return;}let vals=data.map(x=>Number(x.kg)),min=Math.min(...vals)-.5,max=Math.max(...vals)+.5;if(max-min<1){min-=.5;max+=.5;}let W=320,H=140,L=34,R=10,T=18,B=25,plotW=W-L-R,plotH=H-T-B;let pts=data.map((x,i)=>({x:L+(data.length===1?plotW/2:i/(data.length-1)*plotW),y:T+(max-Number(x.kg))/(max-min)*plotH,v:Number(x.kg),d:x.date}));let path=pts.map((p,i)=>(i?"L":"M")+p.x.toFixed(1)+","+p.y.toFixed(1)).join(" ");let marks=pts.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#b8f34a"/><text x="${p.x}" y="${Math.max(11,p.y-8)}" text-anchor="middle" class="chart-value">${p.v.toFixed(1)}</text>${(i===0||i===pts.length-1||i%Math.max(1,Math.floor(pts.length/5))===0)?`<text x="${p.x}" y="${H-7}" text-anchor="middle" class="chart-label">${p.d.slice(5)}</text>`:""}`).join("");host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución del peso en kilogramos"><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#344b3a"/><line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#344b3a"/><path d="${path}" fill="none" stroke="#b8f34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${marks}</svg>`;}
 function renderWeeklyCaloriesChart(){let host=$("weeklyCaloriesChart");if(!host)return;let names=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],now=new Date(),start=new Date(now);let monday=(now.getDay()+6)%7;start.setDate(now.getDate()-monday);let vals=names.map((n,i)=>{let d=new Date(start);d.setDate(start.getDate()+i);let key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;return db.entries.filter(e=>e.date===key).reduce((s,e)=>s+(Number(e.kcal)||0),0);});let max=Math.max(1,...vals);host.innerHTML=names.map((n,i)=>`<div class="weekly-bar"><div class="bar-track"><i style="height:${Math.max(4,vals[i]/max*100)}%"></i></div><b>${n}</b><small>${Math.round(vals[i])}</small></div>`).join("");}
 $("weightRange").onchange=renderWeightChart;
+// Copias: recordar el permiso de una carpeta en navegadores que admiten File System Access.
+const BACKUP_DB="miNutricionBackupHandles",BACKUP_STORE="handles",BACKUP_KEY="folder";
+function openBackupDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(BACKUP_DB,1);req.onupgradeneeded=()=>req.result.createObjectStore(BACKUP_STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function getBackupFolder(){try{const d=await openBackupDB();return await new Promise((resolve,reject)=>{const r=d.transaction(BACKUP_STORE).objectStore(BACKUP_STORE).get(BACKUP_KEY);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error);});}catch{return null;}}
+async function setBackupFolder(handle){const d=await openBackupDB();return new Promise((resolve,reject)=>{const tx=d.transaction(BACKUP_STORE,"readwrite");tx.objectStore(BACKUP_STORE).put(handle,BACKUP_KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+async function chooseBackupFolder(){if(!window.showDirectoryPicker){toast("En este iPhone iOS no permite recordar una carpeta. Usa Guardar copia y elige Archivos.");return null;}try{const handle=await window.showDirectoryPicker({id:"mi-nutricion-backups",mode:"readwrite"});await setBackupFolder(handle);$("backupLocationStatus").textContent="Carpeta de copias seleccionada. Se reutilizará al guardar.";toast("Carpeta de copias guardada 💚");return handle;}catch(e){if(e?.name!=="AbortError")toast("No se pudo seleccionar la carpeta");return null;}}
+async function writeBackupToFolder(handle,blob,filename){let permission=await handle.queryPermission({mode:"readwrite"});if(permission!=="granted")permission=await handle.requestPermission({mode:"readwrite"});if(permission!=="granted")throw Error("Permiso de escritura no concedido");const file=await handle.getFileHandle(filename,{create:true});const writable=await file.createWritable();await writable.write(blob);await writable.close();}
+$("chooseBackupFolder").onclick=chooseBackupFolder;
 $("exportBtn").onclick=async()=>{
   const filename="mi-nutricion-copia-"+today()+".json";
   const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+  if(window.showDirectoryPicker){
+    try{let handle=await getBackupFolder();if(!handle)handle=await chooseBackupFolder();if(!handle)return;await writeBackupToFolder(handle,blob,filename);toast("Copia guardada en tu carpeta 💚");return;}
+    catch(e){if(e?.name==="NotAllowedError"){const handle=await chooseBackupFolder();if(handle){try{await writeBackupToFolder(handle,blob,filename);toast("Copia guardada 💚");return;}catch{}}}toast("No se pudo guardar en esa carpeta. Puedes cambiarla.");return;}
+  }
+  // iPhone/iPad: iOS no ofrece a las PWA acceso persistente a una carpeta de Archivos.
   const file=new File([blob],filename,{type:"application/json"});
-  // En navegadores compatibles se abre el selector de destino del archivo.
-  try{
-    if(window.showSaveFilePicker){
-      const handle=await window.showSaveFilePicker({suggestedName:filename,types:[{description:"Copia de Mi Nutrición",accept:{"application/json":[".json"]}}]});
-      const writable=await handle.createWritable();await writable.write(blob);await writable.close();toast("Copia guardada en la ubicación elegida 💚");return;
-    }
-  }catch(err){if(err&&err.name==="AbortError")return;}
-  // En iPhone, compartir abre la hoja de iOS: Archivos > elegir carpeta.
-  try{
-    if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-      await navigator.share({files:[file],title:"Copia de seguridad Mi Nutrición",text:"Elige Guardar en Archivos y selecciona la carpeta que quieras."});
-      toast("Copia compartida. Elige Guardar en Archivos 💚");return;
-    }
-  }catch(err){if(err&&err.name==="AbortError")return;}
-  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast("Copia preparada para guardar en tu dispositivo.");
+  try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Copia de seguridad Mi Nutrición",text:"Elige Guardar en Archivos y selecciona la carpeta de destino."});toast("Copia preparada 💚");return;}}catch(e){if(e?.name==="AbortError")return;}
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast("Copia preparada para guardar.");
 };
+(async()=>{if(window.showDirectoryPicker){const h=await getBackupFolder();if(h){$("backupLocationStatus").textContent="Ya tienes una carpeta de copias seleccionada.";}}else{$("backupLocationStatus").textContent="En iPhone, iOS solicita el destino al guardar cada copia.";}})();
 $("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.entries)||!Array.isArray(x.library))throw Error();if(confirm("Esto sustituirá los datos guardados actualmente en este dispositivo. ¿Continuar?")){db=x;db.weeklyPlan=db.weeklyPlan||{};save();render();toast("Copia restaurada");}}catch{toast("El archivo no parece una copia válida");}};
 // Escáner de códigos: usa BarcodeDetector si el navegador lo admite y ZXing como alternativa para Safari.
 let scanStream=null,scanReader=null;

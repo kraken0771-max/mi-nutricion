@@ -127,3 +127,9 @@ input,select{background:#080e0a;border-color:#34463a;border-radius:14px;padding:
 .home-week{padding:14px 16px}
 .home-week .sectionhead{margin:0 0 8px}
 .home-week h3{margin:4px 0;font-size:17px}
+
+/* v5.5: safe area superior del iPhone y control del rebote vertical al llegar al límite. */
+html,body{overscroll-behavior-y:none}
+body{min-height:100vh;min-height:100dvh}
+.top{padding-top:calc(18px + env(safe-area-inset-top))}
+@media(max-width:600px){.top{padding-top:calc(14px + env(safe-area-inset-top))}}

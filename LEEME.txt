@@ -1,4 +1,4 @@
-MI NUTRICIÓN PREMIUM 5.4 — ACTUALIZACIÓN CSV
+MI NUTRICIÓN PREMIUM 5.5 — AJUSTE DE DESPLAZAMIENTO Y COPIAS
 
 Esta versión parte de Mi Nutrición 5.2 / Premium 5.4 y mantiene la clave de almacenamiento local miNutricionDataV3 para conservar el diario, el perfil, los pesos y los objetivos que ya existan en el dispositivo.
 
@@ -14,8 +14,8 @@ AÑADIR ALIMENTOS MANUALMENTE
 - Al reutilizarlo, los nutrientes se escalan según los gramos consumidos.
 
 COPIAS DE SEGURIDAD
-- En navegadores compatibles se abre el selector para elegir dónde guardar el JSON.
-- En iPhone se abre la hoja Compartir de iOS; selecciona “Guardar en Archivos” y después la carpeta que quieras. La PWA no puede conservar una carpeta elegida permanentemente: se selecciona en cada copia.
+- En navegadores compatibles con File System Access se puede elegir una carpeta una vez; el permiso se conserva en IndexedDB y las copias siguientes se guardan allí.
+- En iPhone/iPad, iOS no ofrece a una PWA acceso persistente a una carpeta de Archivos. Por eso se abre la hoja Compartir y hay que elegir “Guardar en Archivos” y el destino en cada copia. El botón “Elegir / cambiar carpeta” informa de esta limitación en iPhone.
 - La restauración importa un JSON y sustituye los datos locales después de pedir confirmación.
 
 ESCÁNER
