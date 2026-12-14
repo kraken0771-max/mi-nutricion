@@ -1,4 +1,4 @@
-MI NUTRICIÓN – versión 5.1
+MI NUTRICIÓN – versión 5.2
 
 BASE
 - Continuación de la v4. Se conserva la clave de almacenamiento local miNutricionDataV3 para mantener los datos existentes en el dispositivo.
@@ -15,13 +15,13 @@ NOVEDADES v5.0
 - Al abrir la app, si todavía no se ha registrado el peso de hoy, aparece una pantalla prioritaria para introducirlo. Se puede posponer con “Ahora no”; volverá a aparecer al abrir la app mientras falte el registro.
 - Horarios de referencia: lunes a viernes 07:15; sábados, domingos y festivos 09:15.
 - Reconocimiento de festivos generales de Cataluña incluidos en el calendario incorporado de 2026 y 2027.
-- En Ajustes se pueden añadir y quitar festivos locales; esos días usan el horario de 09:15.
+- Los festivos locales de Sant Joan Despí están incluidos en el calendario; esos días usan el horario de referencia de 09:15.
 - Gráfico de evolución del peso con selector de últimos 7 días o últimos 30 días.
 - Si se registra el peso más de una vez el mismo día, se actualiza el registro de ese día en lugar de duplicarlo.
 
 LIMITACIONES IMPORTANTES
 - El aviso al abrir la app funciona siempre que falte el registro diario. Una PWA instalada en iPhone no puede garantizar por sí sola una notificación exacta en segundo plano si iOS suspende la app; para notificaciones fiables a una hora concreta hace falta un servicio de notificaciones push externo.
-- La lista de festivos locales debe configurarse manualmente en Ajustes.
+- Los festivos locales de Sant Joan Despí están incluidos automáticamente para 2026 y 2027.
 - Los objetivos nutricionales y el gasto de ejercicio son estimaciones orientativas.
 - El buscador requiere conexión a Internet.
 - Los datos se guardan localmente en el navegador/dispositivo. Exporta una copia desde Ajustes periódicamente.
@@ -33,10 +33,21 @@ INSTALACIÓN
 4. En el iPhone, cierra la PWA completamente y vuelve a abrirla. Si no carga la versión nueva, recarga la página de GitHub Pages en Safari y vuelve a abrirla desde la pantalla de inicio.
 
 
-NOVEDADES v5.1
+NOVEDADES v5.2
 - Objetivo manual de calorías independiente para cada día de la semana (lunes a domingo).
 - Los objetivos diarios se guardan por separado y se mantienen al cambiar de día o cerrar la app.
 - Si un día queda sin objetivo manual, la app calcula una estimación con el perfil y el ejercicio programado.
 - Un único objetivo manual general de proteínas, compartido por todos los días.
 - Se mantiene la misma clave de almacenamiento local para conservar el diario, pesos, perfil y biblioteca del dispositivo.
-- Se actualiza la caché de la PWA para que el iPhone descargue los archivos de la v5.1.
+- Se actualiza la caché de la PWA para que el iPhone descargue los archivos de la v5.2.
+
+
+NOVEDADES v5.2
+- Objetivos de calorías configurables por separado de lunes a domingo, con botón propio «Guardar objetivos».
+- Una única casilla para el objetivo general de proteínas, compartido por todos los días, también guardado con «Guardar objetivos».
+- El registro de peso aparece como primera pantalla al abrir por la mañana (antes de las 12:00) si todavía no se ha registrado el peso de ese día.
+- Calendario automático de festivos generales de Cataluña y festivos locales de Sant Joan Despí para 2026 y 2027: no hay que introducir fechas manualmente.
+- Se elimina el apartado para añadir festivos locales a mano.
+
+NOTA SOBRE AVISOS
+- La PWA muestra el registro de peso al abrirse por la mañana. No puede garantizar por sí sola una notificación en segundo plano a una hora exacta en iPhone si iOS la mantiene suspendida.
