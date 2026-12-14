@@ -1,23 +1,15 @@
-MI NUTRICIÓN — VERSIÓN NUEVA
+MI NUTRICIÓN – versión actualizada
 
-Proyecto PWA personal para iPhone, con interfaz oscura deportiva.
-Incluye:
-- Diario de comidas y resumen de kcal/macros disponibles.
-- Biblioteca local precargada con los 46 alimentos indicados por el usuario.
-- Buscador externo Open Food Facts (requiere conexión).
-- Añadir alimentos manualmente y guardarlos en biblioteca.
-- Registro e historial de peso.
-- Perfil, objetivos y estimación orientativa de calorías.
-- Exportar/restaurar copia JSON manual.
-- Icono elegido: fondo negro, N blanca, manzana roja y brócoli verde.
-- Diseño responsive sin desplazamiento horizontal.
+Cambios incluidos:
+- Panel diario limitado a objetivos de calorías y proteínas.
+- Buscador Open Food Facts con cantidad en gramos, cálculo de kcal y botón Añadir corregido.
+- Los alimentos buscados se guardan en la biblioteca al añadirlos al diario.
+- Biblioteca reiniciada y vacía al instalar esta versión por primera vez.
+- Perfil con selección de días de ejercicio de lunes a domingo.
+- Registro del ejercicio diario: correr/andar por kilómetros; spinning, CrossFit, natación, ciclismo y otros por minutos.
+- Estimación orientativa de calorías del ejercicio y ajuste de objetivos según peso, altura, edad, sexo y objetivo.
+- Proteína diaria estimada según peso y objetivo.
+- Interfaz oscura, icono anterior conservado, sin zoom y sin desplazamiento horizontal.
 
-IMPORTANTE:
-1. Los datos se guardan en localStorage del navegador/dispositivo. No borres los datos del sitio.
-2. Antes de reemplazar la versión antigua, exporta una copia desde Ajustes.
-3. Los 45 alimentos iniciales incluyen las kcal y raciones proporcionadas por el usuario. Los macros no verificados quedan vacíos, no se inventan.
-4. La búsqueda externa usa Open Food Facts y necesita Internet.
-5. El escaneo de código de barras con cámara y análisis automático de fotos no están implementados en esta versión.
-6. Los recordatorios exactos y copias automáticas en segundo plano no se garantizan en PWA de iOS. Usa exportación manual periódica.
-7. Para instalar como PWA, publica los archivos en HTTPS (por ejemplo GitHub Pages) y añade la página a la pantalla de inicio desde Safari.
-8. Este ZIP no publica cambios en el repositorio ni modifica la app que ya tienes online.
+Importante: para navegar por las distintas secciones se mantiene el desplazamiento vertical. Se bloquean el zoom y el movimiento lateral.
+Los cálculos son orientativos. La búsqueda necesita Internet. Los datos se guardan en el almacenamiento local del navegador.

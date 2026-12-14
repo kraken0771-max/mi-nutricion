@@ -1,8 +1,7 @@
 {
   "name": "Mi Nutrición",
-  "short_name": "Nutrición",
+  "short_name": "Mi Nutrición",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
   "background_color": "#07110d",
   "theme_color": "#07110d",
