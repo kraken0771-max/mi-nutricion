@@ -1,10 +1,10 @@
 {
-  "name": "Mi Nutrición Premium 5.8 Azul Deportivo",
-  "short_name": "Mi Nutrición",
+  "name": "Mi Nutrición Premium 6.0",
+  "short_name": "Mi Nutrición 6.0",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f3f8ff",
-  "theme_color": "#0879e8",
+  "background_color": "#050505",
+  "theme_color": "#ff8a00",
   "icons": [
     {
       "src": "icon-192.png",

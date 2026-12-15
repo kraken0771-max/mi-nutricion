@@ -41,10 +41,12 @@ NOVEDADES 5.7
 La versión 5.7 conserva la clave de almacenamiento local miNutricionDataV3. No borres los datos del navegador. Antes de actualizar, guarda una copia de seguridad manual.
 
 
-NOVEDADES 5.9 – COPIAS DE SEGURIDAD
+NOVEDADES 6.0 – COPIAS DE SEGURIDAD
 - La sección de copias presenta tres acciones: Elegir ubicación, Realizar copia y Restaurar copia.
 - En navegadores compatibles, se recuerda la carpeta elegida y Realizar copia no vuelve a pedir la ubicación.
 - Se utiliza un único archivo llamado mi-nutricion-copia.json; cada copia lo sobrescribe y guarda la fecha y hora de actualización dentro de los metadatos.
 - La copia automática se intenta a las 00:00 si la app está abierta, y también al abrirla por primera vez después de medianoche. En navegadores compatibles, se ejecuta sin diálogo cuando la carpeta ya está autorizada.
 - En iPhone/iOS, las restricciones de Safari/PWA impiden escribir automáticamente en Archivos o conservar acceso persistente a una carpeta. La app muestra un aviso y es necesario pulsar Realizar copia y elegir Guardar en Archivos. No se puede garantizar una copia silenciosa en iPhone.
 - Restaurar copia permite seleccionar el JSON y reemplaza los datos locales tras confirmación.
+
+Versión 6.0: paleta negro/naranja; visualización de cantidad unitaria normalizada (1 ud); gráfico semanal con alturas porcentuales respecto al objetivo diario; edición de fichas de biblioteca mediante botón ✎ (nombre, unidad y cantidad de referencia, kcal y proteína).
