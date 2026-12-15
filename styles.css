@@ -224,7 +224,7 @@ input:focus,select:focus{border-color:#ff8a00!important;box-shadow:0 0 0 3px #ff
 .foodmeta,.hint,.muted,.formgrid label,.weekly-bar small{color:#aaa!important}
 .weekly-bar b{color:#f5f5f5!important}.bar-track{background:#282828!important}.bar-track i{background:linear-gradient(0deg,#e96800,#ff9b18)!important}
 .weight-chart{background:#0d0d0d!important}.weight-chart .chart-value{fill:#ff8a00!important}.weight-chart .chart-label{fill:#aaa!important}
-.dot,.dot.status-yellow,.dot.status-green{background:#ff8a00!important}.toast{background:#ff8a00!important;color:#17100a!important}
+.dot,.dot.status-yellow{background:#ff8a00!important}.dot.status-green{background:#35b96b!important}.dot.status-red{background:#ff5e65!important}.toast{background:#ff8a00!important;color:#17100a!important}
 .modal-backdrop{background:rgba(0,0,0,.78)!important}.empty{color:#aaa!important;border-color:#444!important}
 /* Historial semanal consultable: días anteriores quedan en modo solo lectura */
 .weekly-bar{border:0;background:transparent;padding:0;cursor:default;font-family:inherit}
@@ -243,3 +243,5 @@ input:focus,select:focus{border-color:#ff8a00!important;box-shadow:0 0 0 3px #ff
 .history-foods{display:flex;flex-direction:column;gap:8px}
 .history-food{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #303030;font-size:13px}
 .history-food>strong{text-align:right;white-space:nowrap}
+
+.weekly-bar.today-day{cursor:pointer;border-radius:8px;outline-offset:3px}.weekly-bar.today-day:focus-visible{outline:2px solid #35b96b}
