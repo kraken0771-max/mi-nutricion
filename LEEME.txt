@@ -1,4 +1,4 @@
-MI NUTRICIÓN PREMIUM 5.6 — AJUSTE DE DESPLAZAMIENTO Y COPIAS
+MI NUTRICIÓN PREMIUM 5.7 — MEJORAS DE ALIMENTOS Y COPIA DIARIA
 
 Esta versión parte de Mi Nutrición 5.2 / Premium 5.4 y mantiene la clave de almacenamiento local miNutricionDataV3 para conservar el diario, el perfil, los pesos y los objetivos que ya existan en el dispositivo.
 
@@ -27,3 +27,15 @@ IMPORTANTE
 
 
 NOVEDAD 5.6: junto a la fecha diaria aparece el número de semana del programa. El contador comienza en SEMANA 1 el 13/12/2026 y avanza cada siete días, sin ocultar la fecha.
+
+
+NOVEDADES 5.7
+- En el alta manual puedes elegir Gramos o Unidad. En Gramos, los nutrientes de referencia se introducen por 100 g; en Unidad, por unidad. La app calcula los totales y permite corregir kcal y proteínas consumidas antes de guardar. La biblioteca mantiene una sola ficha por nombre.
+- En el diario puedes aumentar o reducir la cantidad: 10 g por toque en alimentos por gramos y 1 unidad en alimentos por unidad.
+- El buscador muestra estado de búsqueda, controla tiempos de espera y prueba también el dominio español de Open Food Facts si falla el principal.
+- Se mantiene el cierre y reapertura de día de la 5.6, y el número de semana del programa. Los controles de alimentos respetan el bloqueo del día.
+- La copia diaria utiliza siempre el nombre mi-nutricion-copia.json para sustituir la anterior. En navegadores con acceso a carpetas, se intenta actualizar a las 12:00 mientras la app está abierta o al abrirla por primera vez después de esa hora.
+- Limitación importante de iPhone/iOS: una PWA no puede escribir silenciosamente en Archivos cuando está cerrada ni lanzar la hoja Compartir sin una acción del usuario. A partir de las 12:00, al abrir la app aparece un aviso para guardar la copia; debes tocar Guardar copia y elegir Guardar en Archivos, sustituyendo la anterior. Si la app está cerrada a las 12:00, el aviso aparece en la primera apertura posterior.
+- Se ha actualizado la caché del service worker para que el dispositivo no siga usando los archivos JavaScript antiguos.
+
+La versión 5.7 conserva la clave de almacenamiento local miNutricionDataV3. No borres los datos del navegador. Antes de actualizar, guarda una copia de seguridad manual.

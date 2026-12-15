@@ -138,3 +138,6 @@ body{min-height:100vh;min-height:100dvh}
 
 /* Semana del programa junto a la fecha diaria */
 .program-week{display:inline-flex;align-items:center;margin-left:10px;padding:5px 9px;border:1px solid rgba(181,255,56,.42);border-radius:999px;background:rgba(181,255,56,.10);color:var(--lime);font-size:10px;font-weight:900;letter-spacing:1px;white-space:nowrap;vertical-align:middle}
+
+/* Mi Nutrición 5.7 */
+.manual .formgrid label{min-width:0}.manual .formgrid input,.manual .formgrid select{width:100%;box-sizing:border-box}.meal-controls{flex-wrap:wrap;justify-content:flex-end}.meal-controls .mini{padding:7px 9px;min-width:31px}.backup-prompt{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px;background:#17251b;border:1px solid #b8f34a;border-radius:16px;box-shadow:0 12px 35px #000b}.backup-prompt[hidden]{display:none}.backup-prompt div{flex:1 1 100%}.backup-prompt strong{font-size:14px}.backup-prompt p{font-size:12px;color:var(--muted);margin:5px 0}.backup-prompt button{font-size:12px}
