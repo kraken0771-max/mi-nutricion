@@ -245,3 +245,9 @@ input:focus,select:focus{border-color:#ff8a00!important;box-shadow:0 0 0 3px #ff
 .history-food>strong{text-align:right;white-space:nowrap}
 
 .weekly-bar.today-day{cursor:pointer;border-radius:8px;outline-offset:3px}.weekly-bar.today-day:focus-visible{outline:2px solid #35b96b}
+
+/* 6.0.4: anillos de progreso proporcionales lima/rojo y biblioteca legible */
+.ring{background:#292929!important;box-shadow:0 0 22px #b8f34a18!important}
+.ring:before{background:#0b0b0b!important}
+.ring-center strong{color:#f7f7f7!important}
+#libraryList .foodname{color:#fff!important}
