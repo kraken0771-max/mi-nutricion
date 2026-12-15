@@ -251,3 +251,8 @@ input:focus,select:focus{border-color:#ff8a00!important;box-shadow:0 0 0 3px #ff
 .ring:before{background:#0b0b0b!important}
 .ring-center strong{color:#f7f7f7!important}
 #libraryList .foodname{color:#fff!important}
+
+/* 6.0.5: alto contraste para nombres en búsqueda y diario, y kcal del diario */
+#mealList .foodname,
+#mealList .foodactions strong,
+#searchResults .foodname{color:#fff!important}
