@@ -133,3 +133,8 @@ html,body{overscroll-behavior-y:none}
 body{min-height:100vh;min-height:100dvh}
 .top{padding-top:calc(18px + env(safe-area-inset-top))}
 @media(max-width:600px){.top{padding-top:calc(14px + env(safe-area-inset-top))}}
+
+.day-lockbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px;margin:10px 0;border:1px solid #344b3a;border-radius:14px;background:rgba(20,35,25,.55)}.day-lock-actions{display:flex;gap:8px;align-items:center}.day-lock-actions button{font-size:12px;padding:9px 12px}.day-lockbar [hidden]{display:none!important}.mealrow button:disabled{opacity:.35;pointer-events:none}
+
+/* Semana del programa junto a la fecha diaria */
+.program-week{display:inline-flex;align-items:center;margin-left:10px;padding:5px 9px;border:1px solid rgba(181,255,56,.42);border-radius:999px;background:rgba(181,255,56,.10);color:var(--lime);font-size:10px;font-weight:900;letter-spacing:1px;white-space:nowrap;vertical-align:middle}

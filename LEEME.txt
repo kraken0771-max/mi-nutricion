@@ -1,4 +1,4 @@
-MI NUTRICIÓN PREMIUM 5.5 — AJUSTE DE DESPLAZAMIENTO Y COPIAS
+MI NUTRICIÓN PREMIUM 5.6 — AJUSTE DE DESPLAZAMIENTO Y COPIAS
 
 Esta versión parte de Mi Nutrición 5.2 / Premium 5.4 y mantiene la clave de almacenamiento local miNutricionDataV3 para conservar el diario, el perfil, los pesos y los objetivos que ya existan en el dispositivo.
 
@@ -24,3 +24,6 @@ ESCÁNER
 IMPORTANTE
 - El ZIP no está desplegado en GitHub Pages. Para actualizar la web, sustituye los archivos del repositorio por los de este ZIP. No cambies la dirección de la web ni borres los datos del navegador.
 - Las copias de seguridad son necesarias para recuperar los datos si se borra el almacenamiento del navegador o se cambia de dispositivo.
+
+
+NOVEDAD 5.6: junto a la fecha diaria aparece el número de semana del programa. El contador comienza en SEMANA 1 el 13/12/2026 y avanza cada siete días, sin ocultar la fecha.
