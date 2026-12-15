@@ -141,3 +141,72 @@ body{min-height:100vh;min-height:100dvh}
 
 /* Mi Nutrición 5.7 */
 .manual .formgrid label{min-width:0}.manual .formgrid input,.manual .formgrid select{width:100%;box-sizing:border-box}.meal-controls{flex-wrap:wrap;justify-content:flex-end}.meal-controls .mini{padding:7px 9px;min-width:31px}.backup-prompt{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px;background:#17251b;border:1px solid #b8f34a;border-radius:16px;box-shadow:0 12px 35px #000b}.backup-prompt[hidden]{display:none}.backup-prompt div{flex:1 1 100%}.backup-prompt strong{font-size:14px}.backup-prompt p{font-size:12px;color:var(--muted);margin:5px 0}.backup-prompt button{font-size:12px}
+
+/* v5.8 AZUL DEPORTIVO — renovación visual completa, sin alterar estructura ni lógica */
+:root{
+ color-scheme:light;
+ --bg:#f3f8ff;--panel:#ffffff;--panel2:#edf5ff;--line:#d6e4f5;
+ --text:#14243b;--muted:#60748e;--lime:#0879e8;--green:#16a36a;
+ --yellow:#f59e0b;--red:#e34d59;
+}
+html,body{background:radial-gradient(ellipse at 50% -10%,#dceeff 0%,#f4f8ff 48%,#eef5ff 100%)!important;color:var(--text)!important}
+body{background-color:#f3f8ff!important}
+.top{background:transparent!important}
+.brand b{color:#102b4c}.brand b em{color:#0879e8!important}
+.brand small{color:#637b98!important}
+.brand img{box-shadow:0 5px 18px #1675d51c!important}
+.ghost{background:#fff!important;border:1px solid #d6e5f7!important;color:#126bc4!important;box-shadow:0 4px 14px #174b8010}
+.eyebrow{color:#0879e8!important}
+.goal-pill,.count{background:linear-gradient(110deg,#eaf4ff,#f7fbff)!important;border-color:#c5def8!important;color:#086acb!important}
+.dashboard{background:linear-gradient(145deg,#ffffff,#edf5ff)!important;border:1px solid #d3e4f8!important;box-shadow:0 12px 32px #1c5d9812!important}
+.progress-card{background:transparent!important}
+.progress-card+.progress-card{border-left-color:#d6e4f5!important}
+.card-heading h2,.sectionhead h2,.hero h1{color:#132b49!important}
+.ring{background:conic-gradient(var(--yellow) 0deg,#dce9f8 0deg)!important;box-shadow:0 0 24px #0879e81c!important}
+.ring:before{background:#fff!important}
+.ring-center strong{color:#102b4c!important}
+.ring-center small,.chart-values small,.legend,.unit{color:#657b96!important}
+.percent{color:#0879e8!important}
+.dot{background:#0879e8!important}.dot.status-yellow{background:#f59e0b!important}.dot.status-green{background:#16a36a!important}.dot.status-red{background:#e34d59!important}
+.today-exercise,.home-weight{background:linear-gradient(120deg,#fff,#edf5ff)!important;border-color:#d6e4f5!important;color:#14243b!important;box-shadow:0 5px 18px #174b800b}
+.home-weight .eyebrow{color:#0879e8!important}
+.tabs,.subtabs{background:#eaf2fc!important;border-color:#d5e3f3!important}
+.tab,.subtab{color:#627995!important}
+.tab.active,.subtab.active{background:linear-gradient(120deg,#d9ebff,#eef7ff)!important;color:#075db5!important;box-shadow:inset 0 0 0 1px #b8d7f7!important}
+.bottom-nav{background:rgba(255,255,255,.94)!important;border-top:1px solid #d5e3f3!important;box-shadow:0 -8px 28px #174b8014!important}
+.bottom-tab{color:#6b809b!important}
+.bottom-tab.active{color:#086bc9!important;background:linear-gradient(145deg,#e4f1ff,#f3f8ff)!important}
+.sectionhead h2{color:#142d4b!important}
+.card,.foodrow,.mealrow{background:linear-gradient(145deg,#fff,#f6faff)!important;border:1px solid #d9e6f5!important;box-shadow:0 7px 22px #174b800d!important;color:#172c47!important}
+.card h3,.foodname,.foodactions strong{color:#172c47!important}
+.foodmeta,.hint,.muted,.formgrid label{color:#627995!important}
+input,select{background:#fff!important;border:1px solid #cbdced!important;color:#172c47!important;box-shadow:inset 0 1px 2px #1b4d7a08}
+input::placeholder{color:#91a4ba!important}
+input:focus,select:focus{border-color:#1685ed!important;box-shadow:0 0 0 3px #1685ed1c!important}
+.primary{background:linear-gradient(110deg,#168cf2,#075fbd)!important;color:#fff!important;border:0!important;box-shadow:0 5px 16px #0879e82b!important}
+.secondary{background:linear-gradient(110deg,#edf6ff,#e2f0ff)!important;border:1px solid #c8def5!important;color:#075eb7!important}
+.mini{background:#e6f2ff!important;border:1px solid #c7def6!important;color:#075fb9!important}
+.search-cta{background:linear-gradient(110deg,#168cf2,#075fbd)!important;color:#fff!important}
+.scanner-card{background:linear-gradient(110deg,#fff,#eef6ff)!important;border-color:#d4e4f5!important;color:#172c47!important}
+.scanner-card small{color:#627995!important}
+.week-row{background:#f7fbff!important;border-color:#d8e6f5!important;color:#172c47!important}
+.week-day,.weekly-bar b{color:#17304e!important}
+.week-amount-wrap small{color:#627995!important}
+.bar-track{background:#e4eef9!important}
+.bar-track i{background:linear-gradient(0deg,#075fbd,#45b3ff)!important}
+.weight-chart{background:linear-gradient(145deg,#fff,#f2f8ff)!important;border-color:#d5e4f4!important}
+.weight-chart .chart-label{fill:#637995!important}.weight-chart .chart-value{fill:#0879e8!important}
+.day-goals-card{background:linear-gradient(145deg,#f8fbff,#eaf4ff)!important;border-color:#cbdff5!important}
+.day-lockbar{background:#eef6ff!important;border-color:#c9def5!important;color:#183451!important}
+.program-week{background:#e7f2ff!important;border-color:#b9d8f8!important;color:#086bc9!important}
+.backup-prompt{background:#fff!important;border-color:#1685ed!important;color:#172c47!important;box-shadow:0 12px 35px #174b8024!important}
+.backup-prompt p{color:#627995!important}
+.modal-backdrop{background:rgba(18,43,73,.38)!important}
+.weight-modal{background:linear-gradient(145deg,#fff,#edf5ff)!important;border:1px solid #cbdff5!important;color:#172c47!important;box-shadow:0 20px 70px #174b8030!important}
+.weight-modal .text-button{color:#607995!important}
+.holiday-chip{background:#eaf4ff!important;border-color:#cbdff5!important;color:#245277!important}
+.toast{background:#075fbd!important;color:#fff!important;box-shadow:0 5px 18px #174b8030}
+.empty{border-color:#cbdced!important;color:#7187a1!important}
+.settings-head{background:linear-gradient(#f3f8ff 75%,transparent)!important}
+footer{color:#8194aa!important}
+@media(prefers-reduced-motion:no-preference){.primary,.secondary,.mini,.bottom-tab,.tab{transition:background .18s ease,box-shadow .18s ease,transform .18s ease}.primary:active,.secondary:active,.mini:active{transform:scale(.98)}}
